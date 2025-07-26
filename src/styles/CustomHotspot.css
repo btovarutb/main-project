@@ -1,0 +1,59 @@
+/* Contenedor del hotspot */
+.hotSpotElementCustom {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  border-radius: 50%;
+  background: rgba(220, 53, 69, 0.8); /* rojo visible */
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.6);
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+/* Al hacer hover o enfocar, se agranda un poco */
+.hotSpotElementCustom:hover,
+.hotSpotElementCustom:focus-visible {
+  transform: scale(1.1);
+}
+
+/* Imagen preview oculta por defecto */
+.hotspot-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Label oculto por defecto */
+.hotspot-label {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* Mostrar preview e info al pasar el mouse */
+.hotSpotElementCustom:hover .hotspot-preview,
+.hotSpotElementCustom:focus-visible .hotspot-preview,
+.hotSpotElementCustom:hover .hotspot-label,
+.hotSpotElementCustom:focus-visible .hotspot-label {
+  opacity: 1;
+}

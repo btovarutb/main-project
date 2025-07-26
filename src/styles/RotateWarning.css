@@ -1,0 +1,68 @@
+.rotate-warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(160deg, #003366, #005588);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.rotate-warning.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rotate-warning.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rotate-content {
+  text-align: center;
+  padding: 20px;
+  max-width: 90%;
+}
+
+.rotate-icon {
+  width: 80px;
+  height: auto;
+  animation: spin 2.5s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rotate-title {
+  font-size: 1.8em;
+  margin-bottom: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.rotate-text {
+  font-size: 1em;
+  opacity: 0.9;
+  margin-bottom: 15px;
+}
+
+.cotecmar-brand {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #00aaff; /* tono celeste corporativo */
+  margin-top: 10px;
+}
