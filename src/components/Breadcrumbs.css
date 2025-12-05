@@ -1,0 +1,140 @@
+/* === BREADCRUMBS === */
+.breadcrumbs {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  font-size: 13px;
+  max-width: 600px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-button-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #003d82 0%, #0057b8 100%);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.back-button-breadcrumb:hover {
+  transform: translateX(-2px);
+  box-shadow: 0 2px 8px rgba(0, 61, 130, 0.3);
+}
+
+.back-button-breadcrumb svg {
+  font-size: 12px;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.breadcrumb-item:hover {
+  color: #003d82;
+}
+
+.breadcrumb-item.current {
+  color: #003d82;
+  font-weight: 600;
+  cursor: default;
+}
+
+.breadcrumb-item.current:hover {
+  color: #003d82;
+}
+
+.breadcrumb-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-separator {
+  color: #94a3b8;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Modo oscuro */
+body.dark-mode .breadcrumbs {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+body.dark-mode .breadcrumb-item {
+  color: #94a3b8;
+}
+
+body.dark-mode .breadcrumb-item:hover {
+  color: #3b82f6;
+}
+
+body.dark-mode .breadcrumb-item.current {
+  color: #3b82f6;
+}
+
+body.dark-mode .breadcrumb-separator {
+  color: #64748b;
+}
+
+body.dark-mode .back-button-breadcrumb {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+body.dark-mode .back-button-breadcrumb:hover {
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .breadcrumbs {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    max-width: none;
+    font-size: 11px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  
+  .back-button-breadcrumb span {
+    display: none;
+  }
+  
+  .back-button-breadcrumb {
+    padding: 6px 8px;
+  }
+  
+  .breadcrumb-item span:not(.breadcrumb-icon) {
+    display: none;
+  }
+  
+  .breadcrumb-item.current span:not(.breadcrumb-icon) {
+    display: inline;
+  }
+}

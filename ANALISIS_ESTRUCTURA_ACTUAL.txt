@@ -1,0 +1,278 @@
+================================================================================
+ANÁLISIS DE ESTRUCTURA ACTUAL DEL PROYECTO
+================================================================================
+
+PROYECTO ACTUAL: Visualizador 360° de Embarcación
+FECHA ANÁLISIS: 2025-12-03
+
+================================================================================
+1. ESTRUCTURA DE DATOS
+================================================================================
+
+1.1 ESCENAS (dataScene.js)
+---------------------------
+- Ubicación: src/helpers/dataScene.js
+- Total de escenas: 19 escenas
+- Estructura de cada escena:
+  {
+    title: string,           // Nombre de la escena
+    image: ImageImport,      // Imagen 360° importada
+    pitch: number,           // Ángulo vertical inicial
+    yaw: number,             // Ángulo horizontal inicial
+    hotSpots: {              // Objeto con múltiples hotspots
+      [key]: {
+        type: "custom",
+        pitch: number,
+        yaw: number,
+        cssClass: string,    // "moveScene", "hotSpotElement", "infoHotspot"
+        scene: string,       // Para navegación
+        previewImage: Image, // Thumbnail
+        label: string,       // Texto descriptivo
+        key: string          // Identificador único
+      }
+    }
+  }
+
+Escenas identificadas:
+1. insideOne - Puente De Gobierno
+2. insideTwo - Cubierta Bote Crujia Proa
+3. insideThree - Cubierta Bote Crujia Proa Babor
+4. insideFour - Proa Costado Babor
+5. insideFive - Proa Costado Estribor
+6. insideSix - Cubierta Principal Costado Babor
+7. insideSeven - Cubierta Principal Costado Estribor
+8. insideEight - Cubierta De Trabajo
+9. insideNine - Cabrestante Costado Babor
+10. insideTen - Cabrestante Costado Estribor
+11. insideEleven - Cubierta Bote Costado Babor Proa
+12. insideTwelve - Cubierta Bote Costado Babor
+13. insideThirteen - Cuarto de Maquinas Costado Babor Popa
+14. insideFourteen - Cuarto de Maquinas Costado Babor Proa
+15. insideFifteen - Cubierta Superior Cuarto De Maquinas
+16. insideSixteen - Cuarto De Maquinas Costado Estribor
+17. insideSeventeen - Servo Motor Crujia
+18. insideEighteen - Servo Motor Costado Babor
+19. insideNineteen - Servo Motor Costado Estribor
+
+1.2 TIPOS DE HOTSPOTS
+----------------------
+a) Navegación (moveScene):
+   - Permiten moverse entre escenas
+   - Tienen previewImage y label
+   - Muestran CustomHotspot con vista previa
+
+b) Información (hotSpotElement):
+   - Abren modal con información
+   - Se relacionan con hotspotContent.js
+   - Ejemplos: caja1, caja2, cajaroja
+
+c) Info Sidebar (infoHotspot):
+   - Abren sidebar con información detallada
+   - Para hotspots de cuarto de máquinas
+   - Ejemplos: niigataMotorPhoto, niigataSelectionGuide
+
+1.3 CONTENIDO DE HOTSPOTS (hotspotContent.js)
+----------------------------------------------
+- Ubicación: src/helpers/hotspotContent.js
+- Estructura:
+  {
+    [key]: {
+      title: string,
+      description: string,
+      image: ImageImport,
+      specifications: string[],
+      pdfUrl: string,
+      pdfName: string
+    }
+  }
+
+Hotspots con contenido:
+- caja2: Caja de distribución
+- niigataMotorPhoto: Foto del motor
+- niigataSelectionGuide: Guía PDF del motor
+- shaftingArrangement: Plano del eje
+
+1.4 MAPAS DE NAVEGACIÓN (hotspostData.js)
+-----------------------------------------
+- Dos vistas de mapa: HOTSPOTS_PLAN_V1 y HOTSPOTS_PLAN_V2
+- Coordenadas top/left en porcentajes
+- Se usan en TopMapOverlay para minimapa
+
+================================================================================
+2. RECURSOS (IMÁGENES Y PDFs)
+================================================================================
+
+2.1 IMÁGENES 360° (19 archivos .jpg)
+------------------------------------
+- Formato: JPG
+- Ubicación: src/images/
+- Nombres descriptivos en español
+- Ejemplos: PuenteDeGobierno.jpg, CuartoDeMaquinas.jpg
+
+2.2 IMÁGENES DE CONTENIDO (8 archivos)
+--------------------------------------
+- caja1.png, caja2.png - Equipos eléctricos
+- motor1.png - Motor NIIGATA
+- niigatapdf1.png - Preview PDF Niigata
+- planopdf2.png - Preview PDF plano
+- planoV1.png, planoV2.png - Mapas del barco
+- rotate.png - Icono de rotación
+
+2.3 ICONOS PERSONALIZADOS (3 archivos)
+--------------------------------------
+- cameraicon.png - Para hotspots de foto
+- niigataicon.png - Para hotspots de motor
+- shaftingicon.png - Para hotspots de eje
+
+2.4 PDFs (1 archivo)
+-------------------
+- IHI_Niigata Marine Selection Guide_DN1907OM008.pdf
+
+2.5 LOGO
+--------
+- cotecmar-logo.png
+
+================================================================================
+3. COMPONENTES Y FLUJO DE LA APLICACIÓN
+================================================================================
+
+3.1 FLUJO DE NAVEGACIÓN
+-----------------------
+App.js
+  └─> ExperienceSelector (Selector de experiencias)
+       ├─> bridge (Puente)
+       ├─> engine-room (Cuarto de máquinas)
+       ├─> deck (Cubierta)
+       └─> bow (Proa)
+            └─> Scene.js (Visualizador 360°)
+                 ├─> Pannellum (Visor 360°)
+                 ├─> TopMapOverlay (Minimapa)
+                 ├─> ControlBar (Controles de navegación)
+                 ├─> Breadcrumbs (Navegación breadcrumb)
+                 ├─> InteractiveMap (Mapa del barco)
+                 ├─> NavigationHistory (Historial)
+                 ├─> HotspotModal (Modal de información)
+                 └─> InfoSidebar (Barra lateral de info)
+
+3.2 EXPERIENCIAS DEFINIDAS
+--------------------------
+ExperienceSelector.js define 4 experiencias:
+- bridge: Inicia en insideOne (Puente de Gobierno)
+- engine-room: Inicia en insideFourteen (Cuarto de Máquinas)
+- deck: Inicia en insideSix (Cubierta Principal)
+- bow: Inicia en insideFour (Proa)
+
+================================================================================
+4. SCHEMA DE PROYECTO PROPUESTO
+================================================================================
+
+Para convertir esto en multi-proyecto, cada proyecto debe tener:
+
+{
+  id: string,                    // UUID único
+  name: string,                  // "ARC Independiente"
+  description: string,           // Descripción del buque
+  vesselType: string,            // "Patrullero", "Fragata", etc.
+  dateCreated: timestamp,
+  dateModified: timestamp,
+  thumbnail: string,             // Imagen de portada
+  
+  experiences: [                 // Array de experiencias
+    {
+      id: string,
+      name: string,
+      icon: string,
+      startScene: string,
+      description: string
+    }
+  ],
+  
+  scenes: {                      // Misma estructura que dataScene
+    [sceneKey]: {
+      title: string,
+      image: string,             // URL o base64
+      pitch: number,
+      yaw: number,
+      hotSpots: {...}
+    }
+  },
+  
+  hotspotContents: {             // Misma estructura que hotspotContent
+    [key]: {
+      title: string,
+      description: string,
+      image: string,
+      specifications: string[],
+      pdfUrl: string
+    }
+  },
+  
+  maps: {                        // Mapas de navegación
+    planV1: {
+      image: string,
+      hotspots: [...]
+    },
+    planV2: {
+      image: string,
+      hotspots: [...]
+    }
+  },
+  
+  settings: {
+    primaryColor: string,
+    darkMode: boolean,
+    defaultHfov: number
+  }
+}
+
+================================================================================
+5. ESTIMACIÓN DE COMPLEJIDAD
+================================================================================
+
+ALTA COMPLEJIDAD:
+- Sistema de carga de imágenes 360° (requiere validación y optimización)
+- Editor visual de hotspots (posicionamiento pitch/yaw)
+- Sistema de almacenamiento (localStorage tiene límite de 5-10MB)
+
+MEDIA COMPLEJIDAD:
+- Vistas de gestión de proyectos
+- Formularios de creación/edición
+- Migración del proyecto actual
+
+BAJA COMPLEJIDAD:
+- Vista de detalles del proyecto
+- Lista de proyectos
+- Exportación/importación JSON
+
+================================================================================
+6. RECOMENDACIONES
+================================================================================
+
+1. Comenzar con vista de detalles del proyecto actual (más simple)
+2. Crear sistema de almacenamiento con localStorage primero
+3. Implementar creación de proyectos en fases incrementales
+4. Considerar límites de localStorage (posible migración a IndexedDB)
+5. Mantener compatibilidad con proyecto actual durante migración
+6. Implementar sistema de validación robusto para datos de proyecto
+
+================================================================================
+CONCLUSIÓN
+================================================================================
+
+El proyecto actual tiene una estructura bien definida con:
+- 19 escenas 360° con múltiples hotspots cada una
+- 3 tipos de hotspots (navegación, información, sidebar)
+- Sistema de mapas para navegación visual
+- 4 experiencias predefinidas
+
+Para convertirlo en multi-proyecto se necesita:
+1. Encapsular toda esta estructura en un schema de proyecto
+2. Crear sistema de almacenamiento y recuperación
+3. Desarrollar UI amigable para crear/editar proyectos
+4. Mantener toda la funcionalidad existente
+
+COMPLEJIDAD ESTIMADA: Media-Alta
+TIEMPO ESTIMADO: 7 fases de desarrollo
+PRIORIDAD: Comenzar con visualización antes que creación
+
+================================================================================

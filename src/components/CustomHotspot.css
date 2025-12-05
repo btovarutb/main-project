@@ -1,0 +1,259 @@
+/* === HOTSPOT PERSONALIZADO ESTILO DAMEN === */
+
+.hotSpotElementCustom {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #2563eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(37, 99, 235, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+/* Animación de pulso suave */
+@keyframes gentle-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(37, 99, 235, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 8px rgba(37, 99, 235, 0);
+  }
+}
+
+/* Punto central del hotspot */
+.hotSpotElementCustom::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #2563eb;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+}
+
+/* Estados de hover - amplificados */
+.hotSpotElementCustom:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(6, 182, 212, 0.6);
+  border-color: #06b6d4;
+  animation: none;
+}
+
+.hotSpotElementCustom:hover::before {
+  background: #06b6d4;
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+}
+
+/* Estado activo */
+.hotSpotElementCustom.active {
+  transform: scale(1.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(6, 182, 212, 0.6);
+  border-color: #06b6d4;
+  z-index: 10;
+  animation: none;
+}
+
+.hotSpotElementCustom.active::before {
+  background: #06b6d4;
+  transform: scale(1.4);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+}
+
+/* Imagen preview mejorada - estilo Damen */
+.hotSpotElementCustom .hotspot-preview {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  width: 180px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 100;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* Mostrar imagen preview con animación suave */
+.hotSpotElementCustom:hover .hotspot-preview,
+.hotSpotElementCustom.active .hotspot-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+  bottom: 65px;
+}
+
+/* NO ocultar el punto base - mantenerlo visible */
+.hotSpotElementCustom .hotSpotElement,
+.hotSpotElementCustom .moveScene {
+  opacity: 1;
+  transition: opacity var(--transition-fast, 150ms ease);
+}
+
+/* Flecha direccional (opcional) */
+.hotSpotElementCustom .hotspot-arrow {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 99;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.hotSpotElementCustom:hover .hotspot-arrow,
+.hotSpotElementCustom.active .hotspot-arrow {
+  opacity: 1;
+  visibility: visible;
+  bottom: 55px;
+}
+
+/* Labels estilo Damen - debajo de la imagen */
+.hotSpotElementCustom .hotspot-label {
+  position: absolute;
+  bottom: 195px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 101;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  max-width: 200px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Mostrar label con animación */
+.hotSpotElementCustom:hover .hotspot-label,
+.hotSpotElementCustom.active .hotspot-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Animación de pulso sutil */
+.hotSpotElementCustom::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--primary-color, #2563eb);
+  opacity: 0;
+  animation: subtle-pulse 2s infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Tipos específicos de hotspots */
+.hotSpotElementCustom.info-hotspot {
+  border-color: var(--primary-color, #2563eb);
+}
+
+.hotSpotElementCustom.info-hotspot::before {
+  background: var(--primary-color, #2563eb);
+}
+
+.hotSpotElementCustom.info-hotspot::after {
+  border-color: var(--primary-color, #2563eb);
+}
+
+.hotSpotElementCustom.move-hotspot {
+  border-color: var(--accent-color, #06b6d4);
+}
+
+.hotSpotElementCustom.move-hotspot::before {
+  background: var(--accent-color, #06b6d4);
+}
+
+.hotSpotElementCustom.move-hotspot::after {
+  border-color: var(--accent-color, #06b6d4);
+}
+
+/* Animación */
+@keyframes subtle-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+}
+
+/* Responsive - ajustes para móvil y tablets */
+@media (max-width: 768px) {
+  .hotSpotElementCustom .hotspot-preview {
+    width: 140px;
+    height: 90px;
+    bottom: 55px;
+  }
+  
+  .hotSpotElementCustom:hover .hotspot-preview,
+  .hotSpotElementCustom.active .hotspot-preview {
+    bottom: 60px;
+  }
+  
+  .hotSpotElementCustom .hotspot-label {
+    font-size: 11px;
+    padding: 6px 12px;
+    max-width: 150px;
+    bottom: 160px;
+  }
+  
+  .hotSpotElementCustom {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .hotSpotElementCustom .hotspot-preview {
+    width: 120px;
+    height: 80px;
+  }
+  
+  .hotSpotElementCustom .hotspot-label {
+    font-size: 10px;
+    padding: 5px 10px;
+    max-width: 120px;
+  }
+}
+
+
